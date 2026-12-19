@@ -1,0 +1,22 @@
+id	theorems	hypotheses	interpretation
+A01	prob_pure,avg_le,le_avg,avg_pure	Finite action sets and real coordinates. A probability is nonnegative with unit sum. Pure points use decidable equality.	Expectation preserves constant bounds.
+A02	best_mixed,indifference,best_support,nash_support	Finite actions. Normalize the candidate probabilities for support equivalence. Positive coordinates define support.	Pointwise best responses suffice against all independent unilateral lotteries. Weak inequalities permit unused ties.
+A03	pure_nash,pure_mixed,flip_prod,joint_prod	Own action indexes each payoff first. Independent laws multiply marginal probabilities. Pure actions use decidable equality.	Pure equilibria embed as point laws.
+A04	best_obey,nash_ce,mixed_ce,obey_coarse,ce_cce	Two finite players. CE uses unnormalized recommendation inequalities. Coarse deviations choose a fixed action before observing recommendations.	Inclusions concern outcome laws in a common simplex.
+A05	dominated_zero,nash_eliminate,mixed_dominance	Strict payoff improvement at every opposing action by a fixed pure action for CE or by a fixed pure or mixed strategy for Nash.	One-step support exclusion. Weak dominance is insufficient.
+A06	joint_mix,slack_mix,obey_mix,coarse_mix,convex_ce,convex_cce	Finite sums. Nonnegative combination coefficients for inequalities and unit total for distributions.	All incentive and normalization constraints are linear.
+A07	binary_obey,binary_equivalence	Each third action equals one of any two distinct actions for the relevant player.	At most two actions per player suffice for CE and CCE equality.
+A08	transpose_value,mix_value,sandwich,weak_duality,saddle_value,interchange,saddle_nash	Finite real matrix. Row maximizes, column minimizes. Bounds and saddle conditions include normalized marginal probabilities.	Value equality and recombination of optimal strategies.
+A09	minimax,lp_duality,maximin_eq_minimax	Both finite action sets nonempty. Real probability simplexes are convex and compact. Bilinear payoff is continuous.	Sion supplies a saddle. Game LP optima are attained.
+A10	game_farkas	Nonempty finite sets and an arbitrary real column target vector. Unknown row strategy belongs to the simplex.	Normalized alternative for game inequalities. Strict separation certifies infeasibility.
+A11	relax_zero,certificate	Symmetric own-action matrix. Approximate fixed deviations for both players. Nonnegative incentive multiplier. Pointwise cap on positive mass.	Averaging gives the dual bound with two player tolerances.
+A12	dominated,ce_rows,ce_cols	Chicken extension on a finite label type with decidable equality. H at least one.	Every added action is strictly dominated by C.
+A13	bound,ce_upper,coarse_upper	Positive t and H at least one. Multiplier g at least one and at least 2H minus 3 on supported label pairs.	Uniform upper bounds hold without symmetry of the law.
+A14	nash_welfare,score_c,nash_upper	Independent Nash profile. H at least one and t in (0,3] for the upper bound. The score identity uses positive C mass.	All mixed Nash welfare is at most three.
+A15	symmetric,evaluate,feasible,device_payoff	The three masses are proportional to 1,1,t on CD, DC and xx. Positive t for probability and payoff formula.	The device is symmetric and normalized even when masses coincide.
+A16	core_ce,ce_opt	Positive t, H at least one. Labels may be absent.	The CC device attains the CE upper bound.
+A17	high_cce,nash_opt,cce_opt	H at least one and t in (0,3]. The high device uses one label. The larger-game CCE optimum needs a nonempty label set.	Explicit witnesses attain both optima.
+A18	binary_opt,binary_gains,gains	Empty labels for binary results. Nonempty finite labels for larger games. H at least one. Positive t at most three for gain identities.	Gains are additive differences of greatest attained welfare values.
+A19	random_nash,strict_chain,off_diagonal,nonconvex_profiles,nonconvex_laws	One label, t equal to two and H equal to three. Midpoints have equal weights.	A single game witnesses strictness and both failures of convexity.
+A20	tilt_feasible,tilt_welfare,tilt_exact	Mix an exact coarse equilibrium with a diagonal point whose best unilateral gain is at most one. Weight in [0,1] for feasibility.	Linear relaxation uses a common bound on each player's gain.
+A21	tolerance_opt,binary_tolerance	Tolerance in [0,1], H at least one, t positive. Nonempty labels require t at most three. Binary case has empty labels.	Sharp approximate coarse optima including both endpoints.

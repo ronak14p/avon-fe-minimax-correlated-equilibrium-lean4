@@ -1,0 +1,6 @@
+Zero-sum saddle and dual checks: 4 matrices
+Chicken games: 150, three Nash profiles each, best welfare 3
+CE programs: 150; coarse programs: 600 (including tolerance zero)
+Exact LP primal/dual certificates: 750; pivots: 2030
+n = 2,3,4,5,7; t = 1/20,1/2,1,5/3,2,3; H = 1,7/4,2,201/100,3,12 (binary H fixed)
+Deviation tolerance = 0,1/7,1/2,1; all welfare comparisons passed

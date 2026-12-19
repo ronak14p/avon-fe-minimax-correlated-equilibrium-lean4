@@ -1,0 +1,671 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor,tikz,pgfplots,fancyhdr}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The welfare value of committing before advice},pdfsubject={Sharp correlated and coarse correlated welfare in finite Chicken games}}
+\definecolor{ocean}{HTML}{104965}
+\definecolor{greenblue}{HTML}{00756B}
+\definecolor{copper}{HTML}{AC4725}
+\definecolor{slate}{HTML}{495C69}
+\definecolor{mist}{HTML}{DFECEF}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}FINITE GAMES}
+\fancyhead[R]{\small\color{slate}Commitment and welfare}
+\fancyfoot[L]{\small\color{slate}Formal economics}
+\fancyfoot[R]{\small\bfseries\color{ocean}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\linespread{1.075}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\topic}[1]{\clearpage\section[#1]{\color{ocean}#1}}
+\newcommand{\entry}[1]{\par\medskip\noindent{\bfseries\color{greenblue}#1}\quad}
+\newcommand{\proofmap}[1]{\par\medskip\noindent{\small\color{slate}Lean 4\enspace$\cdot$\enspace\texttt{#1}}\par}
+\newcommand{\figtext}[2]{\par\noindent{\small\color{slate}\textbf{Figure #1.} #2}\par}
+\newcommand{\NE}{\mathrm{NE}}
+\newcommand{\CE}{\mathrm{CE}}
+\newcommand{\CC}{\mathrm{CCE}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\pgfplotsset{paper/.style={axis lines=left,axis line style={slate},tick label style={font=\small},
+label style={font=\small},ymajorgrids=true,grid style={mist},clip=false}}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\bfseries\color{greenblue} GAME THEORY \quad / \quad FORMAL ECONOMICS}
+\par\bigskip
+\noindent{\fontsize{25}{30}\selectfont\bfseries\color{ocean}The welfare value of committing\\before advice\par}
+\medskip
+\noindent{\large\color{slate}Sharp bounds for correlated play in finite Chicken games}
+\par\bigskip
+\noindent{\color{ocean}\rule{\linewidth}{1.1pt}}
+\entry{Abstract}
+When can a mediator raise total welfare by asking players to commit before
+they see their recommendations? We solve a family of symmetric games with
+two core actions and any finite number of additional actions. Each added
+action is strictly dominated. Its presence leaves both the best Nash welfare
+and the best correlated welfare unchanged. Yet a pair of players who match on
+an added action can earn a payoff $H$ each. If the crash loss is $t\in(0,3]$,
+correlation raises welfare above the best independent equilibrium by
+$t/(t+2)$. With at least one added action, prior commitment raises it again by
+$2(H-2)_+t/(t+2)$. A single incentive inequality per player suffices for
+the upper bound. A distribution on three outcomes attains it. We also solve
+the relaxation allowing every fixed deviation to gain at most $\eps\in[0,1]$.
+The proofs are checked in Lean over the reals, with independent exact
+rational optimization on a finite test grid.
+
+\entry{The economic question}
+A recommendation to play a dominated action is self-defeating when its
+recipient can respond to the message. The decision is different when the
+recipient must accept or reject the whole plan in advance. A plan can couple
+a costly recommendation to other outcomes in which ignoring the plan is
+expensive. The value of that coupling depends on the counterfactual payoff
+from a \emph{single} action used in every state.
+
+The construction below separates two margins. First, ordinary correlation
+allows the players to avoid a crash while sometimes both taking the
+cautious action. Second, advance commitment allows them to replace that
+cautious outcome with a coordinated investment. A threshold determines
+which replacement is efficient. Both margins are measured in payoff units,
+so adding constants to either player's payoffs leaves them unchanged.
+
+\entry{Scope}
+We give family-specific formulas, a common example separating four
+equilibrium concepts, and a formal derivation of finite zero-sum duality.
+The general equilibrium concepts and the possibility of welfare gains from
+correlation have a long history. The contribution here is the joint solution
+for this payoff family, including the exact response to incentive tolerance.
+
+\topic{Two ways to receive a recommendation}
+Let $A,B$ be nonempty finite sets. Write $U(i,j)$ for the row player's
+payoff and $V(j,i)$ for the column player's payoff. The first argument
+always denotes the player's own action. The players maximize expected
+utility. A device draws $(i,j)$ from a joint probability table $m$ and
+privately tells each player her coordinate. Define the row player's
+obedience surplus for switching $i$ to $k$ by
+\[
+ S_{ik}(m)=\sum_{j\in B}m_{ij}\bigl(U(i,j)-U(k,j)\bigr).
+\]
+The column surplus $T_{j\ell}$ uses $V$ and the transposed table. With
+this convention a profitable switch has negative surplus. Conditional
+probabilities are unnecessary, including when a signal has zero probability.
+
+\entry{Conditional choice}
+A correlated equilibrium in the sense of Aumann \cite{a74,a87} satisfies
+$S_{ik}\ge0$ and $T_{j\ell}\ge0$ for every pair of actions. These tests
+include every profitable contingent deviation. Indeed, a deterministic
+rule $f$ has total surplus $\sum_i S_{i,f(i)}$, and randomizing over
+switches averages the corresponding terms. A single negative term can be
+exploited by switching only that recommendation.
+
+\entry{Prior commitment}
+For coarse correlated equilibrium \cite{mv}, a player can instead decline
+the device and choose any fixed action. The conditions become
+\[
+  \sum_i S_{ik}\ge0\quad(k\in A),\qquad
+  \sum_j T_{j\ell}\ge0\quad(\ell\in B).
+\]
+One can randomize before seeing the message without strengthening these
+constraints. In an $\eps$-CCE we replace both right sides by $-\eps$.
+Each test bounds an unconditional expected gain per player.
+
+\begin{prop}
+The CE and CCE sets are convex polytopes, and every CE is a CCE. If
+each player has at most two actions the two sets agree.
+\end{prop}
+\begin{proof}
+In both cases the simplex is intersected with finitely many closed linear
+half-spaces. Each inequality is preserved under convex combinations.
+Summing the conditional inequalities gives the coarse ones. For a fixed
+target action $k$ the term $S_{kk}$ vanishes. With two actions at most
+one other term remains. Apply the same argument to $T$.
+\end{proof}
+This last fact makes a third action essential for a strict commitment gain
+in a symmetric two-player game. It also rules out any such gain in the
+binary benchmark below.
+\proofmap{convex\_ce, convex\_cce, ce\_cce, binary\_equivalence}
+
+\topic{A family with a commitment threshold}
+The core actions are cautious play $C$ and daring play $D$. A crash
+at $DD$ costs each player $t$. Let $K$ index additional actions $E_k$
+and put $n=2+|K|$. Set $0<t\le3$ and $H\ge1$. The row payoff is
+\begin{equation}
+\begin{array}{c|ccc}
+ U & C & D & E_\ell\\ \hline
+ C & 2 & 0 & H+1/3\\
+ D & 3 & -t & H+1\\
+ E_k & -2H & -2H & H-\mathbf 1_{\{k\ne\ell\}}
+\end{array}
+\label{eq:game}
+\end{equation}
+and the column player uses the same table with the arguments reversed.
+The row and column labeled by $E$ disappear when $K$ is empty. Distinct
+labels have genuinely different payoffs since a mismatch costs one.
+Interpreting a label as a project, the payoffs allow a player to benefit
+from the other's investment while declining to invest herself.
+
+Write $W(m)=\sum_{ij}m_{ij}[U(i,j)+U(j,i)]$. Let $N,F,R_\eps$
+be the greatest welfare among mixed Nash laws, CE and $\eps$-CCE,
+respectively. Set $R=R_0$ and define
+\[
+ g=\begin{cases}
+  1 & K=\varnothing,\\
+  \max\{1,2H-3\}& K\ne\varnothing .
+ \end{cases}
+\]
+\begin{theorem}[Welfare frontier]\label{th:frontier}
+For every game in \eqref{eq:game} and every $0\le\eps\le1$,
+\[
+ \boxed{\quad N=3,\qquad F=3+\frac{t}{t+2},\qquad
+ R_\eps=3+g\,\frac{t+2\eps}{t+2}.\quad}
+\]
+All three optima are attained. For $n\ge3$ the two additive gains are
+\[
+ F-N=\frac{t}{t+2},\qquad
+ R-F=\frac{2\max\{0,H-2\}\,t}{t+2}.
+\]
+For $n=2$ the first gain is unchanged and $R-F=0$.
+\end{theorem}
+The result allows asymmetric devices and asymmetric independent
+equilibria. The number of projects matters only through the distinction
+between zero and at least one. In particular the gap above CE is unbounded
+as $H$ increases at fixed $t$ and $n\ge3$. The payoff scale then grows
+as well. This statement gives no unbounded gap under a common bounded
+normalization.
+\proofmap{nash\_opt, ce\_opt, cce\_opt, binary\_opt, gains, binary\_gains}
+
+\topic{Independent equilibrium and the support test}
+For a general finite game, let $p,q$ denote mixed strategies and put
+$u_i(q)=\sum_j q_jU(i,j)$, $v_j(p)=\sum_i p_iV(j,i)$. Under independent
+play the probability of $(i,j)$ is $p_iq_j$. The row payoff is
+$\bar u=\sum_i p_i u_i(q)$ and the column payoff is defined analogously.
+
+\begin{prop}[Support characterization]
+A normalized pair is a Nash equilibrium if and only if there exist
+numbers $a,b$ such that
+\[
+ \begin{array}{lll}
+ u_i(q)\le a &\text{for all } i, & u_i(q)=a\quad\text{if }p_i>0,\\
+ v_j(p)\le b &\text{for all } j, & v_j(p)=b\quad\text{if }q_j>0 .
+ \end{array}
+\]
+A pure action strictly dominated by any fixed lottery has zero equilibrium
+probability.
+\end{prop}
+\begin{proof}
+Against $q$, all pure payoffs are at most $\bar u$ in equilibrium, since
+each pure action is a feasible deviation. A strict inequality at a positive
+weight contradicts the average. Conversely, the displayed conditions give
+$\bar u=a$ and bound the payoff of every lottery by $a$. A dominating
+lottery would earn strictly more than a supported action by averaging
+strict gains over $q$. The same reasoning applies to the other player.
+\end{proof}
+For support enumeration, fix two nonempty subsets, impose zero mass outside
+them and strict positivity inside, and solve the displayed linear systems.
+Off-support inequalities must remain weak. An unused action can tie for
+best. This is a characterization within Nash's framework \cite{nash},
+independent of an existence proof for general bimatrix games.
+
+\entry{Application to the family}
+In \eqref{eq:game} every $E_k$ is strictly dominated by $C$. If either
+player assigns zero mass to $C$, only cells of total payoff at most three
+remain. Otherwise indifference on $C$ gives the row player $2q_C$, with
+$2q_C\ge3q_C-tq_D$. Thus $q_C\le t/(1+t)\le3/4$. The column player
+satisfies the identical bound on $p_C$. Their combined payoff is at most
+three. Both $CD$ and $DC$ are pure equilibria with that payoff.
+
+For comparison, the completely mixed profile on the core has
+$p_C=q_C=t/(1+t)$ and welfare $4t/(1+t)$. At $t=3$ it ties the pure
+equilibria. Beyond three it exceeds them, explaining the upper endpoint
+in the theorem.
+\proofmap{best\_mixed, indifference, nash\_support, mixed\_dominance, nash\_upper}
+
+\topic{What can a conditional mediator achieve?}
+An independent Nash law is a CE. Its surplus for switching $i$ to $k$ is
+$p_i[u_i(q)-u_k(q)]$, which is nonnegative by the support test when
+$p_i>0$ and vanishes otherwise. The analogous argument covers the column
+player. In particular a pure equilibrium induces a feasible point mass.
+
+A stronger restriction comes from strict dominance. If $U(k,j)>U(i,j)$
+for every $j$, the summands defining $S_{ik}$ are nonpositive and each
+one with $m_{ij}>0$ is strictly negative. Obedience therefore forces
+the whole row $i$ to vanish. In \eqref{eq:game} the column test also
+removes every project column. Conversely, every core CE extends by zeros,
+since a deviation to a project is worse than a deviation to $C$.
+
+\entry{Solving the core directly}
+Write $(a,b,c,d)$ for the probabilities of $CC,CD,DC,DD$ in that order.
+The four nontrivial conditional constraints are
+\[
+ a\le tb,\qquad a\le tc,\qquad td\le c,\qquad td\le b.
+\]
+The first pair bounds the frequency of mutual caution by the available
+probability of avoiding a collision. Since $b+c=1-a-d$,
+\[
+ (t+2)a\le t(1-d),\qquad
+ W=4a+3(b+c)-2td=3+a-(3+2t)d .
+\]
+Thus $W\le 3+t/(t+2)$. Equality requires $d=0$, $a=t/(t+2)$ and
+$b=c=1/(t+2)$. Substitution verifies every constraint. This argument
+also establishes uniqueness of the maximizing CE directly on paper.
+Lean proves attainment and the bound through the common inequality in
+the next section.
+
+\begin{center}
+\begin{tikzpicture}[x=0.93cm,y=0.82cm]
+\foreach \x/\lab/\num/\col in {0/CC/t/ocean,5/CD/1/greenblue,7.5/DC/1/copper}{
+  \pgfmathsetmacro{\w}{ifthenelse(\x==0,5,2.5)}
+  \fill[\col!12] (\x,0) rectangle ++(\w,1.17);
+  \draw[\col,thick] (\x,0) rectangle ++(\w,1.17);
+  \node[text=\col] at (\x+\w/2,0.585) {$\lab\quad\frac{\num}{t+2}$};
+}
+\end{tikzpicture}
+\end{center}
+\figtext{1}{The optimal CE, drawn at $t=2$. A cautious recommendation
+can precede either $C$ or $D$ by the opponent. Receiving $D$ reveals
+that the opponent is cautious.}
+
+\entry{The information cost}
+The optimal device makes the player who hears $C$ indifferent between
+the two core actions. A player who hears $D$ strictly prefers to comply.
+At a project recommendation, by contrast, the deviation to $C$ would
+always be profitable. Commitment changes precisely this last comparison.
+\proofmap{nash\_ce, dominated\_zero, ce\_rows, ce\_cols, core\_ce, ce\_opt}
+
+\topic{A common upper bound for arbitrary devices}
+Fix a cell $(i,j)$ and define its total payoff $w_{ij}$ and its total
+surplus relative to always playing $D$ by
+\[
+ w_{ij}=U(i,j)+U(j,i),\qquad
+ s_{ij}=U(i,j)-U(D,j)+U(j,i)-U(D,i).
+\]
+Any $\eps$-CCE has $\E_m s\ge-2\eps$. The two players' separate constraints
+justify this bound even when they have different marginal distributions.
+For $d=t+2$ we claim that
+\begin{equation}
+ d\,w_{ij}+g\,s_{ij}\ \le\ 3d+gt .
+ \label{eq:dual}
+\end{equation}
+For CE we may take $g=1$ on the support. For coarse play we use
+$g$ from Theorem~\ref{th:frontier}. The following list exhausts unordered
+cells because $w$ and $s$ are symmetric.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Cell & $w$ & $s$ & Reason for \eqref{eq:dual}\\
+\midrule
+$CC$ & $4$ & $-2$ & $g\ge1$\\
+$CD,DC$ & $3$ & $t$ & Equality\\
+$DD$ & $-2t$ & $0$ & $t>0$\\
+$C E_k$ & $1/3-H$ & $-2H-3-2/3$ & $w<3,\ s<t$\\
+$D E_k$ & $1-H$ & $t-2H$ & $w<3,\ s<t$\\
+$E_k E_k$ & $2H$ & $-2$ & $g\ge2H-3$\\
+$E_k E_\ell,\ k\ne\ell$ & $2H-2$ & $-4$ & Below matched payoffs\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, matching on $E_k$ gives each player $H$ while a unilateral
+deviation to $D$ earns $H+1$. The resulting inequality is
+$(2H-3)d\le g(t+2)$. Both last rows are absent from a CE support.
+
+\entry{Averaging}
+Multiply \eqref{eq:dual} by each cell probability and sum. Because $g$
+is nonnegative,
+\[
+ d W(m) \le 3d+gt-g\,\E_m s\le 3d+g(t+2\eps).
+\]
+This proves the coarse upper bound, and using $\eps=0$ on the restricted
+support proves the conditional upper bound. In linear programming terms
+$g/d$ is a feasible multiplier on each player's fixed-$D$ inequality.
+All other deviation inequalities receive multiplier zero. Those other
+constraints still have to hold at the candidate optimum.
+
+The same two prices work for all $\eps$ in the stated range. Only the
+right side changes. Hence the dual certificate suggests an affine optimal
+value, provided a feasible device can attain it throughout that interval.
+\proofmap{certificate, bound, ce\_upper, coarse\_upper}
+
+\topic{Attainment and the value of tolerance}
+For any action $x$ define a device by
+\[
+ M_x=\frac{\delta_{CD}+\delta_{DC}+t\delta_{xx}}{t+2},
+\]
+where $\delta_{ij}$ denotes point mass at $(i,j)$. Choose $x=C$ if
+there is no project or $H\le2$. Otherwise choose any $E_k$. In the first
+case $M_C$ is the CE just derived. For the second case the following
+calculation tests the full set of fixed deviations.
+
+\entry{Why the project device works}
+Multiply one player's obedience surplus by $t+2$. Relative to always
+playing $D$, the three outcomes give $t,0,-t$, respectively, for the
+row player. Relative to always playing $C$ they give $0,1,-t/3$.
+Thus neither deviation gains, even at $t=3$. The other player's test
+exchanges the first two terms. Each fixed project is strictly worse than
+$C$ in every state. This establishes feasibility. The exact welfare is
+\[
+ W(M_x)=\frac{6+2tU(x,x)}{t+2}
+       =3+\bigl(2U(x,x)-3\bigr)\frac{t}{t+2}.
+\]
+Our choice makes $2U(x,x)-3=g$. At $H=2$ either device works and so
+does every convex combination of the two.
+
+\entry{Relaxing obedience}
+Put $M_x^\eps=(1-\eps)M_x+\eps\delta_{xx}$. At $xx$ the largest
+unilateral gain is one, attained by choosing $D$. By linearity all fixed
+deviation gains at $M_x^\eps$ are bounded by $\eps$, and both fixed-$D$
+constraints bind. Its welfare is
+\[
+ (1-\eps)\left(3+\frac{gt}{t+2}\right)+\eps(3+g)
+ =3+g\frac{t+2\eps}{t+2}.
+\]
+This is exactly the upper bound, completing the proof of
+Theorem~\ref{th:frontier}. At $\eps=1$ the device achieves the largest
+cell welfare, $3+g$. Further relaxation cannot raise welfare.
+
+\entry{Comparative statics}
+The marginal value of relaxing both players' constraints equals
+$2g/(t+2)$, the sum of the two dual prices. For fixed $H$ the gain from
+relaxing obedience decreases as crashing becomes more costly. In contrast
+the value of exact mediation $t/(t+2)$ rises with that cost. A higher loss
+makes the fixed deviation to $D$ less attractive even before any relaxation.
+\proofmap{high\_cce, tilt\_feasible, tilt\_exact, tolerance\_opt, binary\_tolerance}
+
+\topic{The threshold and its economic meaning}
+Consider a three-action game with $t=2$. The best Nash welfare is three
+and the best conditional welfare is $7/2$. The value of prior commitment
+is flat up to $H=2$, then rises by one for every unit increase in $H$.
+Raising $H$ raises the returns both to matching and to daring against a
+project. The gain from deviating to $D$ at a match stays at one. The
+probability needed on each off-diagonal outcome is thus independent of $H$.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[paper,width=0.91\linewidth,height=6.2cm,xmin=1,xmax=4,
+ymin=2.8,ymax=6.9,xtick={1,2,3,4},ytick={3,3.5,4.5,5.5,6.5},
+xlabel={Matched payoff $H$},ylabel={Total welfare},tick label style={font=\footnotesize},
+legend style={draw=none,fill=none,font=\small,at={(0.03,0.98)},anchor=north west,legend columns=2}]
+\addplot[slate,thick,dashed] coordinates {(1,3) (4,3)};
+\addlegendentry{Nash}
+\addplot[greenblue,very thick] coordinates {(1,3.5) (4,3.5)};
+\addlegendentry{CE}
+\addplot[ocean,very thick,densely dashed] coordinates {(1,3.5) (2,3.5) (4,5.5)};
+\addlegendentry{CCE}
+\addplot[copper,very thick] coordinates {(1,3.75) (2,3.75) (4,6.75)};
+\addlegendentry{$1/2$-CCE}
+\draw[slate,dotted] (axis cs:2,2.8) -- (axis cs:2,4.65);
+\addplot[only marks,mark=*,ocean] coordinates {(3,4.5)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\figtext{2}{The exact welfare functions for $t=2$ and at least one
+project. The conditional and coarse values coincide on the left of the
+threshold. The point marks $H=3$, the separating example on the next page.}
+
+\entry{Why matching matters}
+Suppose $H>2$ and the device is an optimal exact CCE. The proof of
+\eqref{eq:dual} gives strict slack at $CC$, at $DD$, at all unmatched
+projects and at all project--core pairs. Their probabilities must vanish.
+Since $g>0$, both fixed-$D$ inequalities must bind. If $z$ is total
+matched project mass, these equalities read $t m_{CD}=z=t m_{DC}$.
+Normalization gives $z=t/(t+2)$. Any split of that mass among matched
+labels works by convexity. Below the threshold the same reasoning leaves
+only the core device. At equality the diagonal mass may be shared between
+$CC$ and matched projects. This description of the optimal face follows
+from equality in the displayed certificate. The formal result establishes
+the optimal value and explicit maximizers.
+
+\entry{Deleting actions}
+Removing the dominated projects preserves the best Nash and CE welfare
+but can destroy this entire gain. For coarse play, assessing a deletion
+requires checking the new set of feasible joint laws as well as the set of
+possible unilateral deviations.
+
+\topic{One game separating all four sets}
+For $t=2$, $H=3$ and a single project $E$, the own-action payoff matrix
+and two devices are
+\[
+ U=\begin{pmatrix}
+ 2&0&10/3\\ 3&-2&4\\ -6&-6&3
+ \end{pmatrix},\qquad
+ M_C=\frac14\begin{pmatrix}2&1&0\\1&0&0\\0&0&0\end{pmatrix},\qquad
+ M_E=\frac14\begin{pmatrix}0&1&0\\1&0&0\\0&0&2\end{pmatrix}.
+\]
+Use the order $C,D,E$ throughout. Denote by $\mathcal P$ the point
+masses at pure equilibria and by $\mathcal N$ the product laws of mixed
+equilibria, including degenerate mixtures. These are subsets of the same
+probability simplex as CE and CCE.
+
+\begin{theorem}
+In this game $\mathcal P\subsetneq\mathcal N\subsetneq\CE
+\subsetneq\CC$. Neither the set of Nash strategy pairs nor the set
+$\mathcal N$ is convex.
+\end{theorem}
+\begin{proof}
+The inclusions follow from pure best responses, the support test and
+summation of obedience inequalities. Let $p=q=(2/3,1/3,0)$. Each
+core action gives $4/3$ against that lottery and $E$ gives $-6$.
+The resulting Nash law assigns $4/9$ to $CC$, so it is no point mass.
+The device $M_C$ is a CE with welfare $7/2>3=N$.
+The device $M_E$ is a CCE with welfare $9/2>7/2=F$. It also fails a
+direct obedience test since a player hearing $E$ can switch to $D$ and
+earn four instead of three.
+
+For convexity, take the pure equilibria $CD$ and $DC$. The midpoint of
+their strategy pairs has both players mixing evenly on the core. Against
+that mixture $C$ earns one and $D$ earns $1/2$. The midpoint payoff is
+$3/4$, so $C$ is a profitable deviation. The midpoint of the \emph{laws}
+assigns $1/2$ to each off-diagonal core outcome and zero to $CC$.
+Positive mass on both off-diagonals forces both $C$ marginals to be
+positive. A product law would then give positive mass to $CC$.
+\end{proof}
+
+\entry{Different experiments}
+The first midpoint asks each player to draw independently from a new
+marginal lottery. The second asks them to share a draw that selects an
+equilibrium. In the second experiment the realized recommendation is
+informative, which is why the midpoint law remains a CE. Keeping the
+sample space explicit prevents an apparent contradiction between
+nonconvexity of Nash play and convexity of the correlated sets.
+\proofmap{random\_nash, strict\_chain, nonconvex\_profiles, nonconvex\_laws}
+
+\topic{The zero-sum benchmark}
+In a zero-sum game, total welfare is identically zero. What matters for
+duality is the payoff that one player can guarantee against the other.
+Let $A$ and $B$ again be nonempty finite sets, let $M$ be any real
+matrix and set $L(p,q)=p^\top Mq$. The row player maximizes $L$, and
+the column player minimizes it. A row lower certificate at $v$ consists
+of $p\in\Delta(A)$ with $M^\top p\ge v\mathbf1$. An upper certificate
+at $w$ consists of $q\in\Delta(B)$ with $Mq\le w\mathbf1$.
+
+\begin{theorem}[Finite minimax]\label{th:mini}
+There is a unique real $v$ admitting both certificates. For some
+$p^*,q^*$ and every $p,q$ in the corresponding simplexes,
+\[
+ L(p,q^*)\le L(p^*,q^*)=v\le L(p^*,q).
+\]
+In particular
+\[
+ \sup_p\inf_q L(p,q)=v=\inf_q\sup_p L(p,q).
+\]
+The optima are attained, and any optimal row strategy can be paired
+with any optimal column strategy.
+\end{theorem}
+\begin{proof}
+We derive von Neumann's finite result \cite{vn} using the compact
+saddle-point form of Sion's theorem \cite{sion}. Each finite probability
+simplex is compact, convex and contains a point mass. The function
+$(q,p)\mapsto L(p,q)$ is continuous and affine in each argument.
+Its sections in the minimizing variable are quasiconvex and lower
+semicontinuous. Its sections in the maximizing variable are quasiconcave
+and upper semicontinuous. The saddle conclusion supplies $q^*,p^*$.
+Testing against point masses gives the two certificates at
+$v=L(p^*,q^*)$.
+
+Conversely, averaging any two certificates against one another gives
+$v\le L(p,q)\le w$. Applying this inequality in both directions to
+two saddles forces their values to agree. The same coordinatewise
+bounds then hold for either cross-pair. They also bound all inner
+extrema, with equality at the saddle strategies. For each fixed opponent
+a finite pure best reply attains the inner extremum.
+\end{proof}
+The saddle conditions at $L(p,q)$ are exactly the Nash conditions for
+payoffs $M(i,j)$ and $-M(i,j)$. Thus zero-sum optimal strategy pairs
+are interchangeable. The independent equilibria on the preceding page
+do not share this property.
+\proofmap{minimax, maximin\_eq\_minimax, saddle\_value, interchange, saddle\_nash}
+
+\topic{Game programs and an alternative theorem}
+The two certificates are feasible points of a primal and a dual linear
+program. Retaining the probability normalizations allows arbitrary real
+payoffs, including negative game values.
+\begin{align*}
+ \text{Primal}\quad &\max_{p,v}\ v
+ & M^\top p&\ge v\mathbf1,\quad p\in\Delta(A),\\
+ \text{Dual}\quad &\min_{q,w}\ w
+ & Mq&\le w\mathbf1,\quad q\in\Delta(B).
+\end{align*}
+Both scalar variables are unrestricted. Theorem~\ref{th:mini} proves
+equality and attainment of the objectives. In Lean this is expressed as
+a unique scalar which is simultaneously the greatest feasible lower value
+and the least feasible upper value.
+
+\begin{prop}[Simplex Farkas alternative]
+For every $b\in\R^B$ exactly one of the following systems is feasible.
+\begin{align*}
+ &p\in\Delta(A),\qquad M^\top p\ge b,\\
+ &q\in\Delta(B),\qquad (Mq)_i < b^\top q \quad\text{for every }i\in A.
+\end{align*}
+\end{prop}
+\begin{proof}
+Apply finite minimax to $\widetilde M_{ij}=M_{ij}-b_j$. A nonnegative
+value supplies the first system by summing the row weights to one.
+A negative value supplies the second since every pure row against an
+optimal column earns at most that negative value. If both systems held,
+averaging the first against $q$ would give $p^\top Mq\ge b^\top q$,
+whereas averaging the strict inequalities against $p$ gives the opposite
+strict inequality.
+\end{proof}
+At a zero shifted value feasibility belongs to the first system. Replacing
+the strict sign by a weak one in the second system would lose exclusivity.
+The result concerns simplex-constrained game inequalities. It imposes no
+positivity assumption on $b$ or on the entries of $M$.
+
+\entry{Relation to the welfare calculation}
+There is a common proof step behind the game and welfare programs. A
+nonnegative combination of inequalities turns many local comparisons
+into a global bound. In the zero-sum program the weights form an opposing
+strategy. In \eqref{eq:dual} the weights are prices on deviation constraints.
+They need not sum to one. The matching feasible devices establish sharpness
+without invoking a general-purpose linear programming theorem.
+\proofmap{sandwich, weak\_duality, lp\_duality, game\_farkas}
+
+\topic{Formal and computational verification}
+The Lean development uses real coordinates, finite sums and the standard
+simplex. An action type of the form $\mathrm{Option}(\mathrm{Option}(K))$
+provides two distinguished actions and one action per label. Taking $K$
+empty yields the binary game. Taking $K$ to have $n-2$ elements yields
+every larger square size. A greatest-value assertion includes membership
+in the image of welfare, so it requires a feasible witness.
+
+\entry{Proof dependencies}
+The foundational results use Mathlib's compact simplex, finite sums,
+convexity and the real saddle-point theorem. The welfare proof uses
+only the elementary incentive and probability calculations developed
+here. The audit requests the dependencies of all 72 named theorems,
+including auxiliary results. The reported union consists of
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The assumption ledger links each theorem to its mathematical scope.
+The comparative statics and the full description of the optimal face are
+paper deductions from the checked inequalities.
+
+\entry{Independent checks}
+The Python verifier constructs the entire payoff matrix and all unilateral
+deviation rows using rational arithmetic. It eliminates one probability
+by reserving residual mass for $CD$. As that point is a pure equilibrium,
+the remaining variables have a feasible initial slack basis. The solver
+uses smallest-index entering and leaving choices among eligible pivots
+and validates primal feasibility, dual feasibility and equality of the
+objectives from the final tableau. It never restricts the search to
+symmetric laws or to the proposed three outcomes.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Check & Count\\
+\midrule
+Distinct family instances & 150\\
+Nash profiles recovered & 450\\
+Conditional welfare LPs & 150\\
+Coarse welfare LPs including positive tolerances & 600\\
+Separate zero-sum matrices & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For Nash checks the program removes dominated actions and computes the
+binary best-response intersection from payoff differences. It tests all
+pairs of endpoints and indifference points against every original action.
+The grid uses $n=2,3,4,5,7$, six crash losses and six project payoffs,
+with redundant binary cases omitted. The tolerances are $0,1/7,1/2,1$.
+All comparisons are exact. The finite checks test the implementation
+independently of the proof over continuous parameters.
+
+\topic{Relation to earlier work}
+Von Neumann \cite{vn} established the zero-sum benchmark. Nash
+\cite{nash} supplied the general noncooperative equilibrium framework.
+Aumann \cite{a74,a87} developed correlated equilibrium and its
+informational interpretation. We use direct private recommendations and
+a common joint probability law. The ex ante deviation concept follows
+the line of work initiated by Moulin and Vial \cite{mv}.
+
+Ashlagi, Monderer and Tennenholtz \cite{amt} study the ratio of optimal
+correlated to optimal Nash surplus for nonnegative games, including a
+sharp $4/3$ bound for two players with two actions. Our model allows losses
+and asks for additive differences within a specified family. Ratios can
+change after adding constants to the payoffs, even though such translations
+leave every incentive constraint unchanged.
+
+Moulin, Ray and Sen Gupta \cite{mrs} characterize optimal coarse correlation
+in symmetric quadratic games where CE cannot improve on Nash. In the
+finite family here both improvements can occur in the same game. The
+project payoff determines the second margin independently of the first,
+and the exact tolerance formula identifies the price of each fixed
+deviation constraint used in the bound. These results are specific to the
+stated payoff array. They do not establish a universal extremum over all
+games of a given size.
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{amt} I. Ashlagi, D. Monderer and M. Tennenholtz (2008).
+\href{https://doi.org/10.1613/jair.2588}{On the value of correlation}.
+\emph{Journal of Artificial Intelligence Research} 33, 575--613.
+\bibitem{a74} R. J. Aumann (1974).
+\href{https://doi.org/10.1016/0304-4068(74)90037-8}{Subjectivity and correlation in randomized strategies}.
+\emph{Journal of Mathematical Economics} 1, 67--96.
+\bibitem{a87} R. J. Aumann (1987).
+\href{https://www.jstor.org/stable/1911154}{Correlated equilibrium as an expression of Bayesian rationality}.
+\emph{Econometrica} 55, 1--18.
+\bibitem{mrs} H. Moulin, I. Ray and S. Sen Gupta (2014).
+\href{https://doi.org/10.1016/j.jet.2013.10.008}{Improving Nash by coarse correlation}.
+\emph{Journal of Economic Theory} 150, 852--865.
+\bibitem{mv} H. Moulin and J.-P. Vial (1978).
+\href{https://doi.org/10.1007/BF01769190}{Strategically zero-sum games: the class of games whose completely mixed equilibria cannot be improved upon}.
+\emph{International Journal of Game Theory} 7, 201--221.
+\bibitem{nash} J. Nash (1951).
+\href{https://www.jstor.org/stable/1969529}{Non-cooperative games}.
+\emph{Annals of Mathematics} 54, 286--295.
+\bibitem{sion} M. Sion (1958).
+\href{https://doi.org/10.2140/pjm.1958.8.171}{On general minimax theorems}.
+\emph{Pacific Journal of Mathematics} 8, 171--176.
+\bibitem{vn} J. von Neumann (1928).
+\href{https://doi.org/10.1007/BF01448847}{Zur Theorie der Gesellschaftsspiele}.
+\emph{Mathematische Annalen} 100, 295--320.
+\end{thebibliography}
+\endgroup
+\end{document}
